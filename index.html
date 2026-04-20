@@ -48,7 +48,14 @@
         .world-map {
             position: relative;
             width: 100%;
-            min-height: 480px;
+            min-height: 520px;
+        }
+        .map-frame {
+            background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,250,242,0.95));
+            border: 5px solid #ffd1e7;
+            border-radius: 28px;
+            padding: 18px;
+            box-shadow: 0 20px 40px rgba(152, 45, 92, 0.14);
         }
         .map-svg {
             width: 100%;
@@ -56,6 +63,35 @@
             border-radius: 24px;
             overflow: hidden;
             box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+            background: #b3e5fc;
+        }
+        .hero {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .title-card {
+            background: linear-gradient(135deg, #ffebf5, #f6f0ff);
+            border: 3px solid #ffb6d1;
+            border-radius: 28px;
+            padding: 18px 24px;
+            box-shadow: 0 16px 36px rgba(183, 81, 118, 0.14);
+            text-align: center;
+            width: min(960px, 100%);
+        }
+        .title-banner {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #d81b60;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            text-shadow: 0 4px 10px rgba(255,255,255,0.8);
+        }
+        .title-subtitle {
+            font-size: 1rem;
+            color: #5d4037;
+            opacity: 0.9;
         }
         .region {
             cursor: pointer;
@@ -252,95 +288,110 @@
     </style>
 </head>
 <body>
-    <h1>✨ 吉伊卡哇的日常看板 ✨</h1>
-    <p class="subtitle">欢迎来到 Chiikawa 世界大地图，角色们会在地图上动起来，点击他们查看正在做什么。</p>
+    <div class="hero">
+        <div class="title-card">
+            <div class="title-banner">吉伊卡哇的大冒险地图</div>
+            <div class="title-subtitle">日常生活看板 · 点击角色即可查看他们的行动</div>
+        </div>
+    </div>
 
     <div class="dashboard">
         <section class="panel">
             <div class="sparkle">✨</div>
             <h2>Chiikawa 世界地图</h2>
             <div class="world-map">
-                <svg class="map-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="landGradient" x1="0" x2="1" y1="0" y2="1">
-                            <stop offset="0%" stop-color="#fff7f2" />
-                            <stop offset="100%" stop-color="#ffe2f1" />
-                        </linearGradient>
-                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                            <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ec407a" flood-opacity="0.35" />
-                        </filter>
-                    </defs>
-                    <rect width="1000" height="700" fill="#c8f0ff" />
-                    <ellipse cx="540" cy="360" rx="380" ry="240" fill="#d0f2ff" />
-                    <g class="region" id="forest" data-name="森林区" data-desc="吉伊卡哇与小八最喜欢的树林，适合冒险与野餐。">
-                        <path d="M220 260 C170 240 150 320 190 360 C230 400 290 420 330 380 C360 350 360 300 340 270 C310 220 260 230 220 260 Z" fill="#a5d6a7" stroke="#81c784" stroke-width="12" />
-                        <circle cx="260" cy="310" r="20" fill="#f8bbd0" />
-                        <text x="210" y="260" class="map-label">森林区</text>
-                    </g>
-                    <g class="region" id="market" data-name="商店街" data-desc="热闹的商店街，小动物们一起买零食、玩具和礼物。">
-                        <rect x="550" y="190" width="260" height="140" rx="34" fill="#ffecb3" stroke="#ffd54f" stroke-width="10" />
-                        <circle cx="605" cy="230" r="16" fill="#f48fb1" />
-                        <circle cx="730" cy="250" r="12" fill="#ce93d8" />
-                        <text x="600" y="172" class="map-label">商店街</text>
-                    </g>
-                    <g class="region" id="lake" data-name="茶水湖" data-desc="清澈的茶水湖，大家喜欢在这里休息和聊天。">
-                        <ellipse cx="390" cy="530" rx="200" ry="90" fill="#81d4fa" stroke="#4fc3f7" stroke-width="12" />
-                        <path d="M320 515 C340 530 360 540 395 535 C430 530 455 520 470 505" fill="none" stroke="#b3e5fc" stroke-width="8" />
-                        <text x="300" y="485" class="map-label">茶水湖</text>
-                    </g>
-                    <g class="region" id="cave" data-name="黑暗洞穴" data-desc="神秘洞穴里藏着秘密和宝物，要小心哦。">
-                        <path d="M700 430 C650 470 660 540 720 560 C780 580 820 520 790 470 C770 440 730 430 700 430 Z" fill="#b39ddb" stroke="#9575cd" stroke-width="10" />
-                        <circle cx="720" cy="480" r="16" fill="#f48fb1" />
-                        <text x="690" y="420" class="map-label">黑暗洞穴</text>
-                    </g>
-                    <g class="region" id="prairie" data-name="草原区" data-desc="一望无际的草原，适合自由奔跑和一起野餐。">
-                        <path d="M110 520 C140 470 220 460 285 500 C330 530 390 530 430 500 C470 470 530 470 570 500 C610 535 680 550 740 520 C780 500 840 520 880 560 C900 580 920 590 940 560 C960 520 950 460 900 430 C840 400 740 410 690 450 C640 490 560 490 520 530 C450 600 260 560 180 520 C130 500 90 540 110 520 Z" fill="#dcedc8" stroke="#aed581" stroke-width="10" />
-                        <text x="200" y="520" class="map-label">草原区</text>
-                    </g>
-                    <g class="region" id="star" data-name="空中星域" data-desc="偶尔会从天空出现璀璨星光，带来好运与愿望。">
-                        <circle cx="880" cy="120" r="40" fill="#fff176" stroke="#ffd54f" stroke-width="8" />
-                        <text x="825" y="105" class="map-label">星域</text>
-                    </g>
-                    <g class="animal" id="animal-bunny" data-name="小兔" data-location="草原区" data-action="采集花朵">
-                        <circle cx="330" cy="530" r="18" fill="#fff1f5" stroke="#ffb6d1" stroke-width="4" />
-                        <ellipse cx="320" cy="510" rx="5" ry="14" fill="#fff1f5" stroke="#ffb6d1" stroke-width="3" />
-                        <ellipse cx="340" cy="510" rx="5" ry="14" fill="#fff1f5" stroke="#ffb6d1" stroke-width="3" />
-                        <circle cx="323" cy="532" r="3" fill="#5d4037" />
-                        <circle cx="337" cy="532" r="3" fill="#5d4037" />
-                        <path d="M325 544 Q330 550 335 544" stroke="#d81b60" stroke-width="3" fill="transparent" stroke-linecap="round" />
-                        <text x="300" y="570" class="label">小兔</text>
-                    </g>
-                    <g class="animal" id="animal-chi" data-name="小八" data-location="森林区" data-action="修剪树枝">
-                        <circle cx="245" cy="300" r="18" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="4" />
-                        <circle cx="231" cy="286" r="6" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="3" />
-                        <circle cx="259" cy="286" r="6" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="3" />
-                        <circle cx="237" cy="304" r="3" fill="#5d4037" />
-                        <circle cx="253" cy="304" r="3" fill="#5d4037" />
-                        <path d="M236 318 Q245 324 254 318" stroke="#8d4f4f" stroke-width="3" fill="transparent" stroke-linecap="round" />
-                        <text x="217" y="335" class="label">小八</text>
-                    </g>
-                    <g class="animal" id="animal-kuri" data-name="栗子头" data-location="商店街" data-action="挑选零食">
-                        <circle cx="620" cy="255" r="18" fill="#fff3db" stroke="#ffd54f" stroke-width="4" />
-                        <ellipse cx="606" cy="242" rx="5" ry="12" fill="#fff3db" stroke="#ffd54f" stroke-width="3" />
-                        <ellipse cx="634" cy="242" rx="5" ry="12" fill="#fff3db" stroke="#ffd54f" stroke-width="3" />
-                        <circle cx="613" cy="264" r="3" fill="#5d4037" />
-                        <circle cx="629" cy="264" r="3" fill="#5d4037" />
-                        <path d="M613 276 Q620 282 627 276" stroke="#d84315" stroke-width="3" fill="transparent" stroke-linecap="round" />
-                        <text x="598" y="295" class="label">栗子头</text>
-                    </g>
-                    <g class="animal" id="animal-shiro" data-name="小白" data-location="茶水湖" data-action="捉蜻蜓">
-                        <circle cx="435" cy="535" r="18" fill="#e3f2fd" stroke="#90caf9" stroke-width="4" />
-                        <path d="M425 520 Q435 500 445 520" fill="#ffeb3b" />
-                        <circle cx="427" cy="543" r="3" fill="#5d4037" />
-                        <circle cx="443" cy="543" r="3" fill="#5d4037" />
-                        <path d="M428 553 Q435 559 442 553" stroke="#0288d1" stroke-width="3" fill="transparent" stroke-linecap="round" />
-                        <text x="415" y="575" class="label">小白</text>
-                    </g>
-                </svg>
+                <div class="map-frame">
+                    <svg class="map-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="skyGradient" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#b3e5fc" />
+                                <stop offset="100%" stop-color="#f6f0ff" />
+                            </linearGradient>
+                            <linearGradient id="hillGradient" x1="0" x2="1" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#aed581" />
+                                <stop offset="100%" stop-color="#81c784" />
+                            </linearGradient>
+                            <linearGradient id="seaGradient" x1="0" x2="1" y1="0" y2="0">
+                                <stop offset="0%" stop-color="#81d4fa" />
+                                <stop offset="100%" stop-color="#4fc3f7" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="1000" height="700" fill="url(#skyGradient)" rx="40" />
+                        <circle cx="180" cy="130" r="50" fill="#fff9c4" />
+                        <path d="M0 240 C120 180 260 170 420 300 C520 360 660 260 820 290 C920 310 980 300 1000 300 L1000 700 L0 700 Z" fill="url(#hillGradient)" />
+                        <path d="M0 320 C120 260 260 240 420 350 C520 420 660 320 820 340 C920 355 980 350 1000 350 L1000 700 L0 700 Z" fill="#c5e1a5" />
+                        <path d="M120 620 Q260 500 420 620 Q520 700 700 560 Q820 480 940 580 L1000 700 L0 700 Z" fill="url(#seaGradient)" />
+                        <rect x="520" y="450" width="120" height="90" rx="14" fill="#ffffff" stroke="#ffcc80" stroke-width="8" />
+                        <text x="540" y="500" class="map-label">哈奇的家</text>
+                        <rect x="120" y="470" width="180" height="90" rx="18" fill="#ffffff" stroke="#ffab91" stroke-width="8" />
+                        <text x="150" y="520" class="map-label">拉面店街</text>
+                        <rect x="360" y="240" width="180" height="90" rx="18" fill="#ffffff" stroke="#ce93d8" stroke-width="8" />
+                        <text x="390" y="290" class="map-label">冒险之森</text>
+                        <rect x="40" y="330" width="180" height="90" rx="18" fill="#ffffff" stroke="#ffcc80" stroke-width="8" />
+                        <text x="70" y="380" class="map-label">吉伊卡哇的草丘</text>
+                        <rect x="730" y="180" width="180" height="90" rx="18" fill="#ffffff" stroke="#90caf9" stroke-width="8" />
+                        <text x="760" y="230" class="map-label">怪物荒野</text>
+                        <ellipse cx="170" cy="390" rx="190" ry="90" fill="#dcedc8" opacity="0.92" />
+                        <ellipse cx="210" cy="510" rx="110" ry="60" fill="#fff3e0" opacity="0.92" />
+                        <ellipse cx="420" cy="285" rx="130" ry="80" fill="#a5d6a7" opacity="0.92" />
+                        <ellipse cx="760" cy="520" rx="170" ry="90" fill="#fff9c4" opacity="0.92" />
+                        <ellipse cx="820" cy="160" rx="140" ry="75" fill="#e1bee7" opacity="0.92" />
+                        <g class="region" id="field" data-name="吉伊卡哇的草丘" data-desc="柔软的草地上到处都是蘑菇和小动物，非常适合打滚和做游戏。">
+                            <circle cx="170" cy="390" r="130" fill="transparent" />
+                        </g>
+                        <g class="region" id="ramen" data-name="拉面店街" data-desc="香喷喷的拉面街是朋友们最喜欢的休息点，每一碗都热腾腾的。">
+                            <circle cx="210" cy="510" r="85" fill="transparent" />
+                        </g>
+                        <g class="region" id="forest" data-name="冒险之森" data-desc="冒险之森藏着宝物和秘密路径，适合大胆的探索者。">
+                            <circle cx="420" cy="285" r="105" fill="transparent" />
+                        </g>
+                        <g class="region" id="beach" data-name="悠闲海滩" data-desc="海滩上有阳光、沙滩和泡泡，适合慵懒的午后时光。">
+                            <circle cx="760" cy="520" r="145" fill="transparent" />
+                        </g>
+                        <g class="region" id="monster" data-name="怪物荒野" data-desc="怪物荒野有点神秘，但其实只要小心就能发现可爱的伙伴。">
+                            <circle cx="820" cy="160" r="105" fill="transparent" />
+                        </g>
+                        <g class="animal" id="animal-bunny" data-name="小兔" data-location="吉伊卡哇的草丘" data-action="采集花朵">
+                            <circle cx="140" cy="410" r="20" fill="#fff1f5" stroke="#ffb6d1" stroke-width="4" />
+                            <ellipse cx="132" cy="385" rx="6" ry="16" fill="#fff1f5" stroke="#ffb6d1" stroke-width="3" />
+                            <ellipse cx="148" cy="385" rx="6" ry="16" fill="#fff1f5" stroke="#ffb6d1" stroke-width="3" />
+                            <circle cx="136" cy="416" r="4" fill="#5d4037" />
+                            <circle cx="152" cy="416" r="4" fill="#5d4037" />
+                            <path d="M139 428 Q145 434 151 428" stroke="#d81b60" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                            <text x="108" y="460" class="label">小兔</text>
+                        </g>
+                        <g class="animal" id="animal-chi" data-name="小八" data-location="冒险之森" data-action="修剪树枝">
+                            <circle cx="445" cy="290" r="20" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="4" />
+                            <circle cx="430" cy="274" r="6" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="3" />
+                            <circle cx="460" cy="274" r="6" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="3" />
+                            <circle cx="435" cy="304" r="4" fill="#5d4037" />
+                            <circle cx="455" cy="304" r="4" fill="#5d4037" />
+                            <path d="M434 320 Q445 328 456 320" stroke="#8d4f4f" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                            <text x="415" y="345" class="label">小八</text>
+                        </g>
+                        <g class="animal" id="animal-kuri" data-name="栗子头" data-location="拉面店街" data-action="挑选零食">
+                            <circle cx="190" cy="520" r="20" fill="#fff3db" stroke="#ffd54f" stroke-width="4" />
+                            <ellipse cx="180" cy="504" rx="5" ry="12" fill="#fff3db" stroke="#ffd54f" stroke-width="3" />
+                            <ellipse cx="200" cy="504" rx="5" ry="12" fill="#fff3db" stroke="#ffd54f" stroke-width="3" />
+                            <circle cx="186" cy="530" r="4" fill="#5d4037" />
+                            <circle cx="204" cy="530" r="4" fill="#5d4037" />
+                            <path d="M187 545 Q195 551 203 545" stroke="#d84315" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                            <text x="168" y="570" class="label">栗子头</text>
+                        </g>
+                        <g class="animal" id="animal-shiro" data-name="小白" data-location="悠闲海滩" data-action="捉蜻蜓">
+                            <circle cx="710" cy="520" r="20" fill="#e3f2fd" stroke="#90caf9" stroke-width="4" />
+                            <path d="M700 503 Q710 480 720 503" fill="#ffeb3b" />
+                            <circle cx="700" cy="532" r="4" fill="#5d4037" />
+                            <circle cx="720" cy="532" r="4" fill="#5d4037" />
+                            <path d="M701 548 Q710 555 719 548" stroke="#0288d1" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                            <text x="688" y="575" class="label">小白</text>
+                        </g>
+                    </svg>
+                </div>
             </div>
             <div class="detail-box" id="regionDetail">
                 <strong>点击地图区域或小动物查看详情</strong>
-                <p>Chiikawa 世界中有活泼的角色正在移动，每个角色都有自己的冒险与动作。点击他们看看今天在做什么！</p>
+                <p>吉伊卡哇世界里有活泼的角色和秘密地点，他们正在大地图上冒险。</p>
             </div>
         </section>
 
