@@ -68,12 +68,42 @@
         .region.active {
             filter: drop-shadow(0 0 18px rgba(216, 27, 96, 0.35));
         }
+        .animal {
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.12));
+        }
+        .animal:hover {
+            transform: translateY(-6px) scale(1.04);
+            opacity: 0.96;
+        }
+        .animal.active {
+            filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.55));
+        }
+        .animal .label {
+            font-size: 0.8rem;
+            fill: #4e342e;
+            font-weight: 700;
+            pointer-events: none;
+        }
         .map-label {
             font-size: 0.9rem;
             fill: #5d4037;
             font-weight: 700;
             pointer-events: none;
         }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes wander {
+            0%,100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+        #animal-bunny { animation: float 3.8s ease-in-out infinite; }
+        #animal-chi { animation: wander 4.4s ease-in-out infinite alternate; }
+        #animal-kuri { animation: float 4.6s ease-in-out infinite; }
+        #animal-shiro { animation: wander 5.2s ease-in-out infinite alternate; }
         .detail-box {
             margin-top: 18px;
             padding: 16px 18px;
@@ -223,7 +253,7 @@
 </head>
 <body>
     <h1>✨ 吉伊卡哇的日常看板 ✨</h1>
-    <p class="subtitle">欢迎来到 Chiikawa 世界地图，可点击区域查看角色动态与每日计划。</p>
+    <p class="subtitle">欢迎来到 Chiikawa 世界大地图，角色们会在地图上动起来，点击他们查看正在做什么。</p>
 
     <div class="dashboard">
         <section class="panel">
@@ -271,11 +301,46 @@
                         <circle cx="880" cy="120" r="40" fill="#fff176" stroke="#ffd54f" stroke-width="8" />
                         <text x="825" y="105" class="map-label">星域</text>
                     </g>
+                    <g class="animal" id="animal-bunny" data-name="小兔" data-location="草原区" data-action="采集花朵">
+                        <circle cx="330" cy="530" r="18" fill="#fff1f5" stroke="#ffb6d1" stroke-width="4" />
+                        <ellipse cx="320" cy="510" rx="5" ry="14" fill="#fff1f5" stroke="#ffb6d1" stroke-width="3" />
+                        <ellipse cx="340" cy="510" rx="5" ry="14" fill="#fff1f5" stroke="#ffb6d1" stroke-width="3" />
+                        <circle cx="323" cy="532" r="3" fill="#5d4037" />
+                        <circle cx="337" cy="532" r="3" fill="#5d4037" />
+                        <path d="M325 544 Q330 550 335 544" stroke="#d81b60" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                        <text x="300" y="570" class="label">小兔</text>
+                    </g>
+                    <g class="animal" id="animal-chi" data-name="小八" data-location="森林区" data-action="修剪树枝">
+                        <circle cx="245" cy="300" r="18" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="4" />
+                        <circle cx="231" cy="286" r="6" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="3" />
+                        <circle cx="259" cy="286" r="6" fill="#ffe6e8" stroke="#ff9fb6" stroke-width="3" />
+                        <circle cx="237" cy="304" r="3" fill="#5d4037" />
+                        <circle cx="253" cy="304" r="3" fill="#5d4037" />
+                        <path d="M236 318 Q245 324 254 318" stroke="#8d4f4f" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                        <text x="217" y="335" class="label">小八</text>
+                    </g>
+                    <g class="animal" id="animal-kuri" data-name="栗子头" data-location="商店街" data-action="挑选零食">
+                        <circle cx="620" cy="255" r="18" fill="#fff3db" stroke="#ffd54f" stroke-width="4" />
+                        <ellipse cx="606" cy="242" rx="5" ry="12" fill="#fff3db" stroke="#ffd54f" stroke-width="3" />
+                        <ellipse cx="634" cy="242" rx="5" ry="12" fill="#fff3db" stroke="#ffd54f" stroke-width="3" />
+                        <circle cx="613" cy="264" r="3" fill="#5d4037" />
+                        <circle cx="629" cy="264" r="3" fill="#5d4037" />
+                        <path d="M613 276 Q620 282 627 276" stroke="#d84315" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                        <text x="598" y="295" class="label">栗子头</text>
+                    </g>
+                    <g class="animal" id="animal-shiro" data-name="小白" data-location="茶水湖" data-action="捉蜻蜓">
+                        <circle cx="435" cy="535" r="18" fill="#e3f2fd" stroke="#90caf9" stroke-width="4" />
+                        <path d="M425 520 Q435 500 445 520" fill="#ffeb3b" />
+                        <circle cx="427" cy="543" r="3" fill="#5d4037" />
+                        <circle cx="443" cy="543" r="3" fill="#5d4037" />
+                        <path d="M428 553 Q435 559 442 553" stroke="#0288d1" stroke-width="3" fill="transparent" stroke-linecap="round" />
+                        <text x="415" y="575" class="label">小白</text>
+                    </g>
                 </svg>
             </div>
             <div class="detail-box" id="regionDetail">
-                <strong>点击地图区域查看详情</strong>
-                <p>Chiikawa 世界充满可爱角色与秘密地点，探索属于你的日常冒险。</p>
+                <strong>点击地图区域或小动物查看详情</strong>
+                <p>Chiikawa 世界中有活泼的角色正在移动，每个角色都有自己的冒险与动作。点击他们看看今天在做什么！</p>
             </div>
         </section>
 
@@ -409,6 +474,7 @@
 
     <script>
         const regions = document.querySelectorAll('.region');
+        const animals = document.querySelectorAll('.animal');
         const detailBox = document.getElementById('regionDetail');
         const featuredName = document.getElementById('featuredName');
         const featuredText = document.getElementById('featuredText');
@@ -495,15 +561,56 @@
             updateFeatured(featuredIndex);
         }, 6000);
 
+        function showDetail(type, data) {
+            const title = type === 'animal' ? data.name : data.name;
+            const description = type === 'animal'
+                ? `${data.name} 目前在 ${data.location}，正在 ${data.action}。`
+                : data.desc;
+            detailBox.innerHTML = `<strong>${title}</strong><p style="margin: 10px 0 0; line-height: 1.6;">${description}</p>`;
+        }
+
+        function updateAnimalStatus() {
+            const actions = {
+                '小兔': ['采集花朵', '和蝴蝶追逐', '踩着草地跳舞'],
+                '小八': ['修剪树枝', '听风声', '准备野餐'],
+                '栗子头': ['挑选零食', '试吃点心', '和朋友分享糖果'],
+                '小白': ['捉蜻蜓', '游过茶水湖', '坐在石头上发呆']
+            };
+            animals.forEach(animal => {
+                const name = animal.dataset.name;
+                const list = actions[name] || [animal.dataset.action];
+                const nextAction = list[Math.floor(Math.random() * list.length)];
+                animal.dataset.action = nextAction;
+            });
+        }
+
         regions.forEach(region => {
             region.addEventListener('click', () => {
+                animals.forEach(a => a.classList.remove('active'));
                 regions.forEach(r => r.classList.remove('active'));
                 region.classList.add('active');
-                const name = region.dataset.name;
-                const desc = region.dataset.desc;
-                detailBox.innerHTML = `<strong>${name}</strong><p style="margin: 10px 0 0; line-height: 1.6;">${desc}</p>`;
+                showDetail('region', {
+                    name: region.dataset.name,
+                    desc: region.dataset.desc
+                });
             });
         });
+
+        animals.forEach(animal => {
+            animal.addEventListener('click', () => {
+                regions.forEach(r => r.classList.remove('active'));
+                animals.forEach(a => a.classList.remove('active'));
+                animal.classList.add('active');
+                showDetail('animal', {
+                    name: animal.dataset.name,
+                    location: animal.dataset.location,
+                    action: animal.dataset.action
+                });
+            });
+        });
+
+        updateAnimalStatus();
+        setInterval(updateAnimalStatus, 6000);
     </script>
 </body>
 </html>
