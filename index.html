@@ -4,56 +4,358 @@
     <meta charset="UTF-8">
     <title>吉伊卡哇的日常</title>
     <style>
-        body { background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%); font-family: 'Comic Sans MS', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; }
-        h1 { color: #d81b60; text-shadow: 2px 2px 0px #fff; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; width: 100%; max-width: 900px; }
-        .card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 4px solid #fff; border-radius: 20px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.4s; box-shadow: 0 10px 20px rgba(233, 30, 99, 0.1); }
-        .card:hover { transform: translateY(-10px) rotate(2deg); box-shadow: 0 15px 30px rgba(233, 30, 99, 0.3); }
-        .icon { font-size: 3rem; margin: 10px 0; }
-        .detail { display: none; margin-top: 10px; font-size: 0.9rem; color: #5d4037; padding-top: 10px; border-top: 1px solid #ffcdd2; }
-        .card.active .detail { display: block; animation: fadeIn 0.5s; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        body {
+            background: radial-gradient(circle at top, #fdf4ff, #d0e9ff 40%, #c8f0e5 100%);
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #3e2a24;
+        }
+        h1 {
+            margin: 0 0 14px;
+            font-size: 3rem;
+            color: #d81b60;
+            text-shadow: 0 4px 12px rgba(255,255,255,0.85);
+        }
+        p.subtitle {
+            margin: 0 0 30px;
+            font-size: 1.05rem;
+            opacity: 0.85;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 20px;
+            width: min(1200px, calc(100% - 40px));
+        }
+        .panel {
+            background: rgba(255,255,255,0.9);
+            border: 3px solid #ffe7f0;
+            border-radius: 28px;
+            padding: 22px;
+            box-shadow: 0 18px 40px rgba(159, 46, 113, 0.12);
+            backdrop-filter: blur(12px);
+        }
+        .panel h2 {
+            margin-top: 0;
+            font-size: 1.6rem;
+            letter-spacing: 0.04em;
+        }
+        .world-map {
+            position: relative;
+            width: 100%;
+            min-height: 480px;
+        }
+        .map-svg {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+        }
+        .region {
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .region:hover {
+            transform: translateY(-6px);
+            opacity: 0.95;
+        }
+        .region.active {
+            filter: drop-shadow(0 0 18px rgba(216, 27, 96, 0.35));
+        }
+        .map-label {
+            font-size: 0.9rem;
+            fill: #5d4037;
+            font-weight: 700;
+            pointer-events: none;
+        }
+        .detail-box {
+            margin-top: 18px;
+            padding: 16px 18px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 18px;
+            border: 1px dashed #ffc1d8;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-top: 22px;
+        }
+        .stat-card {
+            background: #fff7fb;
+            border: 2px solid #ffdee7;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(226, 84, 155, 0.12);
+        }
+        .stat-card .emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .stat-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #ad1457;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .card {
+            background: linear-gradient(145deg, #fff, #ffe8f2);
+            border: 2px solid #ffd6dd;
+            border-radius: 24px;
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 30px rgba(221, 69, 148, 0.18);
+        }
+        .card .icon {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        .card strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .detail {
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+        }
+        .card.active .detail {
+            max-height: 120px;
+            opacity: 1;
+            margin-top: 10px;
+        }
+        .featured {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .featured .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #ffebf2, #fff1f6);
+            border: 4px solid #ffd6e3;
+            font-size: 3rem;
+            box-shadow: 0 14px 30px rgba(233, 30, 99, 0.1);
+        }
+        .featured-info {
+            flex: 1;
+        }
+        .featured-info p {
+            margin: 0;
+            line-height: 1.5;
+        }
+        .sparkle {
+            position: absolute;
+            top: 20px;
+            right: 18px;
+            font-size: 1.4rem;
+            opacity: 0.75;
+            animation: floatStar 3s ease-in-out infinite;
+        }
+        @keyframes floatStar {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @media (max-width: 920px) {
+            .dashboard { grid-template-columns: 1fr; }
+            .world-map { min-height: 360px; }
+        }
     </style>
 </head>
 <body>
-
     <h1>✨ 吉伊卡哇的日常看板 ✨</h1>
-    <div class="grid" id="calendar">
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">🌱</div>
-            <div><strong>周一：除草</strong></div>
-            <div class="detail">和小八一起去森林除草！加油！</div>
-        </div>
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">🍜</div>
-            <div><strong>周二：吃拉面</strong></div>
-            <div class="detail">排队吃美味拉面，栗子头老师也在喝闷酒哦。</div>
-        </div>
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">⚔️</div>
-            <div><strong>周三：讨伐</strong></div>
-            <div class="detail">为了报酬，拿出勇气进行讨伐任务！</div>
-        </div>
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">🛍️</div>
-            <div><strong>周四：购物</strong></div>
-            <div class="detail">去商店街买可爱的玩偶。</div>
-        </div>
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">📚</div>
-            <div><strong>周五：学习</strong></div>
-            <div class="detail">认真钻研讨伐技巧，做笔记中。</div>
-        </div>
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">🎡</div>
-            <div><strong>周六：游玩</strong></div>
-            <div class="detail">和大家在公园快乐地玩耍！</div>
-        </div>
-        <div class="card" onclick="this.classList.toggle('active')">
-            <div class="icon">💤</div>
-            <div><strong>周日：补觉</strong></div>
-            <div class="detail">只想躺在床上，做一个甜甜的梦。</div>
-        </div>
+    <p class="subtitle">欢迎来到 Chiikawa 世界地图，可点击区域查看角色动态与每日计划。</p>
+
+    <div class="dashboard">
+        <section class="panel">
+            <div class="sparkle">✨</div>
+            <h2>Chiikawa 世界地图</h2>
+            <div class="world-map">
+                <svg class="map-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="landGradient" x1="0" x2="1" y1="0" y2="1">
+                            <stop offset="0%" stop-color="#fff7f2" />
+                            <stop offset="100%" stop-color="#ffe2f1" />
+                        </linearGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ec407a" flood-opacity="0.35" />
+                        </filter>
+                    </defs>
+                    <rect width="1000" height="700" fill="#c8f0ff" />
+                    <ellipse cx="540" cy="360" rx="380" ry="240" fill="#d0f2ff" />
+                    <g class="region" id="forest" data-name="森林区" data-desc="吉伊卡哇与小八最喜欢的树林，适合冒险与野餐。">
+                        <path d="M220 260 C170 240 150 320 190 360 C230 400 290 420 330 380 C360 350 360 300 340 270 C310 220 260 230 220 260 Z" fill="#a5d6a7" stroke="#81c784" stroke-width="12" />
+                        <circle cx="260" cy="310" r="20" fill="#f8bbd0" />
+                        <text x="210" y="260" class="map-label">森林区</text>
+                    </g>
+                    <g class="region" id="market" data-name="商店街" data-desc="热闹的商店街，小动物们一起买零食、玩具和礼物。">
+                        <rect x="550" y="190" width="260" height="140" rx="34" fill="#ffecb3" stroke="#ffd54f" stroke-width="10" />
+                        <circle cx="605" cy="230" r="16" fill="#f48fb1" />
+                        <circle cx="730" cy="250" r="12" fill="#ce93d8" />
+                        <text x="600" y="172" class="map-label">商店街</text>
+                    </g>
+                    <g class="region" id="lake" data-name="茶水湖" data-desc="清澈的茶水湖，大家喜欢在这里休息和聊天。">
+                        <ellipse cx="390" cy="530" rx="200" ry="90" fill="#81d4fa" stroke="#4fc3f7" stroke-width="12" />
+                        <path d="M320 515 C340 530 360 540 395 535 C430 530 455 520 470 505" fill="none" stroke="#b3e5fc" stroke-width="8" />
+                        <text x="300" y="485" class="map-label">茶水湖</text>
+                    </g>
+                    <g class="region" id="cave" data-name="黑暗洞穴" data-desc="神秘洞穴里藏着秘密和宝物，要小心哦。">
+                        <path d="M700 430 C650 470 660 540 720 560 C780 580 820 520 790 470 C770 440 730 430 700 430 Z" fill="#b39ddb" stroke="#9575cd" stroke-width="10" />
+                        <circle cx="720" cy="480" r="16" fill="#f48fb1" />
+                        <text x="690" y="420" class="map-label">黑暗洞穴</text>
+                    </g>
+                    <g class="region" id="prairie" data-name="草原区" data-desc="一望无际的草原，适合自由奔跑和一起野餐。">
+                        <path d="M110 520 C140 470 220 460 285 500 C330 530 390 530 430 500 C470 470 530 470 570 500 C610 535 680 550 740 520 C780 500 840 520 880 560 C900 580 920 590 940 560 C960 520 950 460 900 430 C840 400 740 410 690 450 C640 490 560 490 520 530 C450 600 260 560 180 520 C130 500 90 540 110 520 Z" fill="#dcedc8" stroke="#aed581" stroke-width="10" />
+                        <text x="200" y="520" class="map-label">草原区</text>
+                    </g>
+                    <g class="region" id="star" data-name="空中星域" data-desc="偶尔会从天空出现璀璨星光，带来好运与愿望。">
+                        <circle cx="880" cy="120" r="40" fill="#fff176" stroke="#ffd54f" stroke-width="8" />
+                        <text x="825" y="105" class="map-label">星域</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="detail-box" id="regionDetail">
+                <strong>点击地图区域查看详情</strong>
+                <p>Chiikawa 世界充满可爱角色与秘密地点，探索属于你的日常冒险。</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>今日吉伊卡哇角色</h2>
+            <div class="featured" id="featuredCharacter">
+                <div class="avatar">🐰</div>
+                <div class="featured-info">
+                    <p><strong id="featuredName">小兔</strong></p>
+                    <p id="featuredText">今天在草原区散步，发现了漂亮的花环。</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="emoji">🌸</span>
+                    <strong>心情</strong>
+                    开心探索
+                </div>
+                <div class="stat-card">
+                    <span class="emoji">📍</span>
+                    <strong>位置</strong>
+                    草原区
+                </div>
+                <div class="stat-card">
+                    <span class="emoji">⏰</span>
+                    <strong>活动</strong>
+                    地图巡游
+                </div>
+            </div>
+
+            <h2 style="margin-top: 28px;">本周日程</h2>
+            <div class="card-grid" id="calendar">
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">🌱</div>
+                    <strong>周一：除草</strong>
+                    <div class="detail">和小八一起去森林除草，顺便捡了一个小礼物。</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">🍜</div>
+                    <strong>周二：吃拉面</strong>
+                    <div class="detail">商店街新开了一家拉面店，香气十足。</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">⚔️</div>
+                    <strong>周三：讨伐</strong>
+                    <div class="detail">黑暗洞穴外出现了神秘影子，大家一起去查看。</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">🛍️</div>
+                    <strong>周四：购物</strong>
+                    <div class="detail">在商店街买了可爱的纪念品和零食。</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">📚</div>
+                    <strong>周五：学习</strong>
+                    <div class="detail">学习新魔法和探险技巧，准备下周的挑战。</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">🎡</div>
+                    <strong>周六：游玩</strong>
+                    <div class="detail">和伙伴们一起去公园、湖边野餐和追逐泡泡。</div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('active')">
+                    <div class="icon">💤</div>
+                    <strong>周日：补觉</strong>
+                    <div class="detail">休息一天，为下周的冒险储备能量。</div>
+                </div>
+            </div>
+        </section>
     </div>
+
+    <script>
+        const regions = document.querySelectorAll('.region');
+        const detailBox = document.getElementById('regionDetail');
+        const featuredName = document.getElementById('featuredName');
+        const featuredText = document.getElementById('featuredText');
+        const featuredAvatar = document.querySelector('.featured .avatar');
+        const stats = document.querySelectorAll('.stat-card');
+
+        const characters = [
+            { name: '小兔', avatar: '🐰', mood: '温柔好奇', location: '草原区', activity: '寻找花环' },
+            { name: '小八', avatar: '🐻', mood: '勇敢认真', location: '森林区', activity: '修剪树枝' },
+            { name: '栗子头', avatar: '🐯', mood: '有点傲娇', location: '商店街', activity: '挑选零食' },
+            { name: '小白', avatar: '🐤', mood: '活力满满', location: '茶水湖', activity: '捉蜻蜓' }
+        ];
+
+        function updateFeatured(index) {
+            const character = characters[index % characters.length];
+            featuredAvatar.textContent = character.avatar;
+            featuredName.textContent = character.name;
+            featuredText.textContent = `${character.name} 正在 ${character.location} ${character.activity}。`;
+            stats[0].querySelector('strong').textContent = '心情';
+            stats[0].lastChild.textContent = character.mood;
+            stats[1].querySelector('strong').textContent = '位置';
+            stats[1].lastChild.textContent = character.location;
+            stats[2].querySelector('strong').textContent = '活动';
+            stats[2].lastChild.textContent = character.activity;
+        }
+
+        let featuredIndex = 0;
+        updateFeatured(featuredIndex);
+        setInterval(() => {
+            featuredIndex += 1;
+            updateFeatured(featuredIndex);
+        }, 6000);
+
+        regions.forEach(region => {
+            region.addEventListener('click', () => {
+                regions.forEach(r => r.classList.remove('active'));
+                region.classList.add('active');
+                const name = region.dataset.name;
+                const desc = region.dataset.desc;
+                detailBox.innerHTML = `<strong>${name}</strong><p style="margin: 10px 0 0; line-height: 1.6;">${desc}</p>`;
+            });
+        });
+    </script>
 </body>
 </html>
